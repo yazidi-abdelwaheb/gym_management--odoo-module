@@ -3,3 +3,6 @@ access_gym_member_admin,gym.member.admin,gym.member,gym_management.group_gym_adm
 access_gym_member_receptionist,gym.member.receptionist,gym.member,gym_management.group_gym_receptionist,crud,
 access_gym_member_coach,gym.member.coach,gym.member,gym_management.group_gym_coach,r,
 access_gym_member_portal,gym.member.portal,gym.member,gym_management.group_gym_member,r,"[('user_id', '=', user.id)]"
+access_gym_coach_admin,gym.coach.admin,gym.coach,gym_management.group_gym_admin,crud,
+access_gym_coach_receptionist,gym.coach.receptionist,gym.coach,gym_management.group_gym_receptionist,crud,
+access_gym_coach_coach,gym.coach.coach,gym.coach,gym_management.group_gym_coach,r,

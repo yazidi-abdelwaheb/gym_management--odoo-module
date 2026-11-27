@@ -1,10 +1,10 @@
 
 {
     'name': 'Gym Management',
-    'summary': 'Gym member management with automatic portal accounts',
+    'summary': 'Manage gym members and coaches',
     'description': """
-        Manage gym members, their contact details, registration dates,
-        profile pictures, and linked Odoo portal accounts with email invitations.
+        Manage gym members and coaches, including their contact details,
+        profile pictures, and member portal accounts.
     """,
 
     'author': 'Abdelwaheb Yazidi',
@@ -16,13 +16,14 @@
 
     'depends': [
         'base',
-        'portal',
+        
     ],
 
     'data': [
         'security/groups.xml',
         'security/ir.access.csv',
         'views/gym_member_views.xml',
+        'views/gym_coach_views.xml',
         'views/gym_menus.xml',
         'views/templates.xml',
     ],
