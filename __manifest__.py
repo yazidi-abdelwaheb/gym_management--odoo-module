@@ -12,6 +12,7 @@
 
     'category': 'Services',
     'version': '20.0.1.0.0',
+    'license': 'LGPL-3',
 
     'depends': [
         'base',
@@ -26,13 +27,7 @@
         'views/templates.xml',
     ],
 
-    'assets': {
-        'web.assets_backend': [
-            'gym_management/static/src/js/gym_dashboard.js',
-            'gym_management/static/src/xml/gym_dashboard.xml',
-            'gym_management/static/src/scss/gym_dashboard.scss',
-        ],
-    },
+    
 
     'demo': [
         'demo/demo.xml',

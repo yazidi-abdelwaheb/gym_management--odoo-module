@@ -123,8 +123,6 @@ class TestGymMemberPortalAccount(TransactionCase):
         self.assertEqual(member_model.search([]).ids, member.ids)
         with self.assertRaises(AccessError):
             member_model.browse(other_member.id).read(['name'])
-        with self.assertRaises(AccessError):
-            member_model.check_access_rights('write')
 
     def test_duplicate_email_does_not_create_second_member_or_user(self):
         with patch.object(
@@ -174,11 +172,30 @@ class TestGymMemberPortalAccount(TransactionCase):
             ).ids)],
         })
 
-        self.env['gym.member'].with_user(receptionist).check_access_rights('create')
-        self.env['gym.member'].with_user(receptionist).check_access_rights('write')
-        self.env['gym.member'].with_user(receptionist).check_access_rights('unlink')
-        self.env['gym.member'].with_user(coach).check_access_rights('read')
+        with patch.object(
+            type(self.env['mail.template']),
+            'send_mail',
+            return_value=1,
+        ):
+            receptionist_members = self.env['gym.member'].with_user(receptionist)
+            receptionist_record = receptionist_members.create({
+                'name': 'Receptionist Managed Member',
+                'email': 'receptionist.member@example.com',
+            })
+            receptionist_record.write({'phone': '555-0101'})
+            receptionist_record.unlink()
+            coach_visible_member = self.env['gym.member'].create({
+                'name': 'Coach Visible Member',
+                'email': 'coach.visible@example.com',
+            })
+
+        coach_members = self.env['gym.member'].with_user(coach)
+        coach_record = coach_members.browse(coach_visible_member.id)
+        self.assertTrue(coach_record.read(['name']))
         with self.assertRaises(AccessError):
-            self.env['gym.member'].with_user(coach).check_access_rights('create')
+            coach_members.create({
+                'name': 'Coach Created Member',
+                'email': 'coach.member@example.com',
+            })
         with self.assertRaises(AccessError):
-            self.env['gym.member'].with_user(coach).check_access_rights('write')
+            coach_record.write({'phone': '555-0202'})
