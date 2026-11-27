@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_gym_session_list" model="ir.ui.view">
+        <field name="name">gym.session.list</field>
+        <field name="model">gym.session</field>
+        <field name="arch" type="xml">
+            <list string="Class Sessions">
+                <field name="name"/>
+                <field name="coach_id"/>
+                <field name="start_datetime"/>
+                <field name="duration_minutes"/>
+                <field name="location"/>
+                <field name="capacity"/>
+                <field name="registration_count"/>
+                <field name="present_count"/>
+                <field name="available_places"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_gym_session_form" model="ir.ui.view">
+        <field name="name">gym.session.form</field>
+        <field name="model">gym.session</field>
+        <field name="arch" type="xml">
+            <form string="Class Session">
+                <header>
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,scheduled,in_progress,done,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Schedule">
+                            <field name="coach_id"/>
+                            <field name="start_datetime"/>
+                            <field name="duration_minutes"/>
+                            <field name="end_datetime" readonly="1"/>
+                            <field name="location"/>
+                        </group>
+                        <group string="Capacity and Attendance">
+                            <field name="capacity"/>
+                            <field name="registration_count" readonly="1"/>
+                            <field name="present_count" readonly="1"/>
+                            <field name="absent_count" readonly="1"/>
+                            <field name="cancelled_count" readonly="1"/>
+                            <field name="available_places" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Attendees">
+                            <field name="attendee_ids">
+                                <list editable="bottom">
+                                    <field
+                                        name="member_id"
+                                        domain="[('active', '=', True)]"/>
+                                    <field name="status"/>
+                                    <field name="registration_datetime"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_gym_session_calendar" model="ir.ui.view">
+        <field name="name">gym.session.calendar</field>
+        <field name="model">gym.session</field>
+        <field name="arch" type="xml">
+            <calendar
+                string="Class Sessions"
+                date_start="start_datetime"
+                date_stop="end_datetime"
+                color="coach_id"
+                mode="week">
+                <field name="name"/>
+                <field name="coach_id"/>
+                <field name="location"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_gym_session_search" model="ir.ui.view">
+        <field name="name">gym.session.search</field>
+        <field name="model">gym.session</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="coach_id"/>
+                <field name="start_datetime"/>
+                <field name="location"/>
+
+                <filter
+                    name="scheduled_sessions"
+                    string="Scheduled"
+                    domain="[('state', '=', 'scheduled')]"/>
+                <filter
+                    name="cancelled_sessions"
+                    string="Cancelled"
+                    domain="[('state', '=', 'cancelled')]"/>
+                <filter
+                    name="sessions_with_places"
+                    string="With Available Places"
+                    domain="[('available_places', '>', 0)]"/>
+
+                <group>
+                    <filter
+                        name="group_coach"
+                        string="Coach"
+                        context="{'group_by': 'coach_id'}"/>
+                    <filter
+                        name="group_state"
+                        string="Status"
+                        context="{'group_by': 'state'}"/>
+                    <filter
+                        name="group_start_date"
+                        string="Start Date"
+                        context="{'group_by': 'start_datetime:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

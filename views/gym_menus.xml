@@ -13,24 +13,16 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <record id="action_gym_dashboard" model="ir.actions.client">
-        <field name="name">Gym Dashboard</field>
-        <field name="tag">gym_management.dashboard</field>
+    <record id="action_gym_session" model="ir.actions.act_window">
+        <field name="name">Class Sessions</field>
+        <field name="res_model">gym.session</field>
+        <field name="view_mode">list,calendar,form</field>
     </record>
 
     <menuitem
         id="gym_menu_root"
         name="Gym Management"
         sequence="10"
-        groups="gym_management.group_gym_admin,gym_management.group_gym_receptionist,gym_management.group_gym_coach"
-    />
-
-    <menuitem
-        id="gym_menu_dashboard"
-        name="Dashboard"
-        parent="gym_menu_root"
-        action="action_gym_dashboard"
-        sequence="5"
         groups="gym_management.group_gym_admin,gym_management.group_gym_receptionist,gym_management.group_gym_coach"
     />
 
@@ -49,6 +41,15 @@
         parent="gym_menu_root"
         action="action_gym_coach"
         sequence="20"
+        groups="gym_management.group_gym_admin,gym_management.group_gym_receptionist,gym_management.group_gym_coach"
+    />
+
+    <menuitem
+        id="gym_menu_sessions"
+        name="Class Sessions"
+        parent="gym_menu_root"
+        action="action_gym_session"
+        sequence="30"
         groups="gym_management.group_gym_admin,gym_management.group_gym_receptionist,gym_management.group_gym_coach"
     />
 

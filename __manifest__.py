@@ -1,10 +1,10 @@
 
 {
     'name': 'Gym Management',
-    'summary': 'Manage gym members and coaches',
+    'summary': 'Manage gym members, coaches, and class sessions',
     'description': """
-        Manage gym members and coaches, including their contact details,
-        profile pictures, and member portal accounts.
+        Manage gym members, coaches, and scheduled class sessions with
+        capacity and attendance tracking.
     """,
 
     'author': 'Abdelwaheb Yazidi',
@@ -24,6 +24,7 @@
         'security/ir.access.csv',
         'views/gym_member_views.xml',
         'views/gym_coach_views.xml',
+        'views/gym_session_views.xml',
         'views/gym_menus.xml',
         'views/templates.xml',
     ],
