@@ -43,9 +43,7 @@
                             <field name="age" readonly="True"/>
                             <field name="gender"/>
                             <field name="phone"/>
-                            <field name="email"
-                                   required="1"
-                                   help="A portal account is created automatically and an invitation is sent to this address."/>
+                            <field name="email"/>
                         </group>
 
                         <group string="Address">

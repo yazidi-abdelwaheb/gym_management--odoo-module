@@ -26,10 +26,63 @@
         <field name="arch" type="xml">
             <form string="Class Session">
                 <header>
+                    <button
+                        name="action_schedule"
+                        type="object"
+                        string="Schedule"
+                        class="btn-primary"
+                        groups="gym_management.group_gym_admin,gym_management.group_gym_receptionist"
+                        invisible="state != 'draft'"/>
+                    <button
+                        name="action_start"
+                        type="object"
+                        string="Start"
+                        class="btn-primary"
+                        groups="gym_management.group_gym_admin,gym_management.group_gym_receptionist"
+                        invisible="state != 'scheduled'"/>
+                    <button
+                        name="action_finish"
+                        type="object"
+                        string="Finish"
+                        class="btn-primary"
+                        groups="gym_management.group_gym_admin,gym_management.group_gym_receptionist"
+                        invisible="state != 'in_progress'"/>
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        groups="gym_management.group_gym_admin,gym_management.group_gym_receptionist"
+                        invisible="state not in ['draft', 'scheduled', 'in_progress']"/>
                     <field
                         name="state"
                         widget="statusbar"
-                        statusbar_visible="draft,scheduled,in_progress,done,cancelled"/>
+                        statusbar_visible="draft,scheduled,cancelled"
+                        invisible="state != 'draft'"
+                        readonly="1"/>
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="scheduled,in_progress,cancelled"
+                        invisible="state != 'scheduled'"
+                        readonly="1"/>
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="in_progress,done,cancelled"
+                        invisible="state != 'in_progress'"
+                        readonly="1"/>
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="done"
+                        invisible="state != 'done'"
+                        readonly="1"/>
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="cancelled"
+                        invisible="state != 'cancelled'"
+                        readonly="1"/>
                 </header>
                 <sheet>
                     <div class="oe_title">

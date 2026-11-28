@@ -1,7 +1,16 @@
 from datetime import timedelta
 
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
+
+
+_SESSION_STATE_TRANSITIONS = {
+    'draft': {'scheduled', 'cancelled'},
+    'scheduled': {'in_progress', 'cancelled'},
+    'in_progress': {'done', 'cancelled'},
+    'done': set(),
+    'cancelled': set(),
+}
 
 
 class GymSession(models.Model):
@@ -126,6 +135,39 @@ class GymSession(models.Model):
                 raise ValidationError(
                     _("Session capacity cannot be lower than its active registrations.")
                 )
+
+    def write(self, vals):
+        target_state = vals.get('state')
+        if target_state:
+            for session in self:
+                if (
+                    target_state != session.state
+                    and target_state not in _SESSION_STATE_TRANSITIONS[session.state]
+                ):
+                    raise UserError(_(
+                        "A session cannot move from %(current)s to %(target)s.",
+                        current=session.state,
+                        target=target_state,
+                    ))
+        return super().write(vals)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if any(vals.get('state', 'draft') != 'draft' for vals in vals_list):
+            raise UserError(_("A session must start in Draft."))
+        return super().create(vals_list)
+
+    def action_schedule(self):
+        return self.write({'state': 'scheduled'})
+
+    def action_start(self):
+        return self.write({'state': 'in_progress'})
+
+    def action_finish(self):
+        return self.write({'state': 'done'})
+
+    def action_cancel(self):
+        return self.write({'state': 'cancelled'})
 
 
 class GymSessionAttendee(models.Model):
