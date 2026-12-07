@@ -16,7 +16,6 @@
 
     'depends': [
         'base',
-        
     ],
 
     'data': [

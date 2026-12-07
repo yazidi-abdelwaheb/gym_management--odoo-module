@@ -138,11 +138,16 @@
                 date_start="start_datetime"
                 date_stop="end_datetime"
                 color="coach_id"
-                mode="week">
+                mode="week"
+                event_open_popup="true">
                 <field name="name"/>
                 <field name="coach_id"/>
                 <field name="location"/>
                 <field name="state"/>
+                <field name="duration_minutes"/>
+                <field name="registration_count"/>
+                <field name="capacity"/>
+                <field name="available_places"/>
             </calendar>
         </field>
     </record>
